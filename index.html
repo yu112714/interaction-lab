@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaction Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main>
+        <!-- トップページ -->
+        <section id="home" class="page active">
+            <p class="label">INTERACTION LAB</p>
+            <h1>身近な遊びの実験室</h1>
+            <p class="description">
+                いつもの風景で、ちょっと遊んでみる。
+            </p>
+
+            <div class="menu">
+                <button onclick="showPage('color')">
+                    <span class="number">01</span>
+                    <h2>今日の色</h2>
+                    <p>身近な風景から色を集める。</p>
+                </button>
+
+                <button onclick="showPage('window')">
+                    <span class="number">02</span>
+                    <h2>小さな窓</h2>
+                    <p>いつもの風景を切り取る。</p>
+                </button>
+
+                <button onclick="showPage('mission')">
+                    <span class="number">03</span>
+                    <h2>風景のお題</h2>
+                    <p>少し違う視点で周囲を眺める。</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- 今日の色 -->
+        <section id="color" class="page">
+            <button class="back" onclick="showPage('home')">
+                ← 戻る
+            </button>
+            <h1>今日の色</h1>
+            <p>気になった風景から色を集めよう。</p>
+            
+            <div id="color-content">
+                <label class="upload-button">
+                    風景を撮影・選択する
+                    <input type="file" id="color-input"
+                        accept="image/*" hidden>
+                </label>
+
+                <div id="color-result" hidden>
+                    <img id="color-preview" alt="選択した風景">
+
+                    <h3>風景から見つけた5色</h3>
+                    <div id="palette"></div>
+                </div>
+
+                <canvas id="color-canvas" hidden></canvas>
+            </div>
+
+        </section>
+
+        <!-- 小さな窓 -->
+        <section id="window" class="page">
+            <button class="back" onclick="showPage('home')">
+                ← 戻る
+            </button>
+            <h1>小さな窓</h1>
+            <p>いつもの風景を少し違う形で眺めよう。</p>
+            
+            <div id="window-content">
+                <label class="upload-button">
+                    風景を撮影・選択する
+                    <input type="file" id="window-input"
+                        accept="image/*" hidden>
+                </label>
+
+                <div id="window-result" hidden>
+                    <div id="window-frame" class="shape-circle">
+                        <img id="window-image" alt="切り取った風景"
+                            draggable="false">
+                    </div>
+
+                    <p class="window-hint">
+                        写真を動かして、好きな風景を切り取ろう。
+                    </p>
+
+                    <div class="shape-buttons">
+                        <button onclick="changeShape('circle')">○</button>
+                        <button onclick="changeShape('triangle')">△</button>
+                        <button onclick="changeShape('square')">□</button>
+                        <button onclick="changeShape('diamond')">◇</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 風景のお題 -->
+        <section id="mission" class="page">
+            <button class="back" onclick="showPage('home')">
+                ← 戻る
+            </button>
+            <h1>風景のお題</h1>
+            <p>いつもとは少し違う視点で周囲を眺めよう。</p>
+            
+            <div id="mission-content">
+                <div class="mission-card">
+                    <p class="label">今日の小さな発見</p>
+                    <p id="mission-text">
+                        どんな発見があるかな？
+                    </p>
+                </div>
+
+                <button class="action-button" onclick="newMission()">
+                    お題を引く
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
